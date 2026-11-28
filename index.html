@@ -4248,6 +4248,30 @@ void main() {
 @charset "UTF-8";:root{color-scheme:dark;font-family:Segoe UI,Microsoft YaHei,system-ui,sans-serif;color:#e4ebed;background:#050910;font-synthesis:none}*{box-sizing:border-box}[hidden]{display:none!important}html,body,#stage,#viewport,#viewport canvas{width:100%;height:100%}body{margin:0;overflow:hidden}#stage{position:fixed;inset:0;isolation:isolate;overflow:hidden}#viewport{position:absolute;inset:0}#viewport canvas{display:block;outline:none}#viewport.free canvas{cursor:grab}#viewport.free canvas:active{cursor:grabbing}button,select,input{font:inherit}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:1px solid #bde5f0;outline-offset:3px}.controls{position:absolute;z-index:2;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));transform:translate(-50%);width:min(348px,calc(100vw - 26px));padding:9px 11px 5px;border:1px solid #c8edff25;border-radius:14px;background:#0b141dc9;box-shadow:0 10px 30px #0005,inset 0 1px #edfaff0b;backdrop-filter:blur(16px) saturate(.8);opacity:.93;transition:opacity .28s,translate .28s,visibility .28s}.controls.idle{opacity:0;translate:0 7px;visibility:hidden;pointer-events:none}.controls:focus-within,.controls:hover{opacity:1}.track{display:grid;grid-template-columns:1fr 37px;gap:8px;align-items:center;padding:0 5px}.track input{appearance:none;width:100%;height:17px;margin:0;background:transparent;cursor:pointer}.track input::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(to right,#c7e4ed 0 var(--played, 0%),#bcdaf33f var(--played, 0%) 100%)}.track input::-moz-range-track{height:2px;border-radius:2px;background:#bcdaf33f}.track input::-moz-range-progress{height:2px;background:#c7e4ed}.track input::-webkit-slider-thumb{appearance:none;width:8px;height:8px;margin-top:-3px;border-radius:50%;background:#e7f4f7}.track input::-moz-range-thumb{width:8px;height:8px;border:0;border-radius:50%;background:#e7f4f7}.track output{text-align:right;color:#b7c5cd;font-size:10px;font-variant-numeric:tabular-nums}.tools{display:flex;justify-content:space-between;gap:2px;align-items:center}.tools button,.show-controls{display:grid;place-items:center;min-width:33px;height:35px;padding:0 6px;border:0;border-radius:7px;color:#d5e3e8;background:transparent;cursor:pointer}.tools button:hover,.tools button[aria-pressed=true],.speed:hover,.show-controls:hover{color:#f4fbff;background:#d7efff18}.tools button svg,.show-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.tools .camera-mode{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.camera-mode span{font-size:11px;letter-spacing:.04em}.divider{display:block;width:1px;height:14px;background:#c4e3f226}.speed{border-radius:7px}.speed select{width:46px;height:34px;border:0;color:#d5e3e8;background:transparent;padding:0 4px;text-align:center;font-size:11px;cursor:pointer}.show-controls{z-index:2;position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translate(-50%);opacity:.55}.status{position:absolute;inset:45% 0 auto;color:#b4c7ce;letter-spacing:.18em;text-align:center;font-size:12px;pointer-events:none}.developer{position:absolute;z-index:3;top:12px;right:12px;width:min(242px,calc(100% - 24px));max-height:73vh;overflow:auto;padding:11px 15px;border:1px solid #bcd9ed30;border-radius:10px;background:#0a141bed;font-size:12px}.developer summary{cursor:pointer}.developer label{display:flex;align-items:center;justify-content:space-between;gap:9px;padding-top:8px}.developer label input:not([type=checkbox]){width:113px}.developer .layers{display:grid;grid-template-columns:1fr 1fr}.developer .layers label{justify-content:flex-start;gap:3px}[data-render] :is(.status,.controls,.show-controls,.developer){display:none!important}@media(max-width:390px){.controls{padding-inline:7px}.tools .camera-mode span{font-size:10px}.tools button{min-width:31px;padding-inline:4px}.speed select{width:41px}}@media(max-width:365px){.tools .camera-mode span{display:none}}@media(prefers-reduced-motion:reduce){.controls{transition:none}}
 
 </style>
+
+<style id="responsive-landscape">
+  html, body, #stage { height: 100dvh; }
+  @media (orientation: landscape) and (max-height: 560px) {
+    .controls {
+      width: min(560px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+      bottom: max(8px, calc(env(safe-area-inset-bottom) + 4px));
+      padding: 6px 10px 3px;
+      border-radius: 12px;
+    }
+    .tools button, .show-controls { min-width: 31px; height: 31px; padding: 0 5px; }
+    .tools .camera-mode span { display: none; }
+    .speed select { height: 30px; }
+    .track input { height: 14px; }
+    .divider { height: 12px; }
+    .show-controls { bottom: max(6px, env(safe-area-inset-bottom)); }
+    .status { inset-block-start: 40%; }
+    .developer { top: 8px; right: 8px; max-height: 86dvh; }
+  }
+  @media (orientation: landscape) and (max-height: 430px) {
+    .controls { padding-block: 4px 2px; }
+    .track { padding-inline: 3px; }
+  }
+</style>
 </head>
 <body>
   <main id="stage" aria-label="Frostlight 冰蓝圣诞">
